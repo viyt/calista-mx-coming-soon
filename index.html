@@ -3,12 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calista.mx - Próximamente</title>
+    <title>Calista.mx - Mantenimiento / Maintenance</title>
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             margin: 0;
             padding: 0;
-            font-family: Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             text-align: center;
             color: #000;
             background: url('https://raw.githubusercontent.com/viyt/calista-mx-coming-soon/refs/heads/main/assets/images/puerto-vallarta.webp') no-repeat center center/cover;
@@ -25,54 +31,206 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(255, 221, 0, 0.5);
+            background: rgba(0, 0, 0, 0.4);
         }
 
-        .content {
+        .container {
             position: relative;
             z-index: 2;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border-radius: 24px;
+            padding: 48px 40px;
+            max-width: 650px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            height: 50px;
+            width: auto;
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        .lang-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 3;
+        }
+
+        .lang-btn {
+            padding: 10px 20px;
+            border: 2px solid #006847;
+            background: white;
+            color: #006847;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .lang-btn.active {
+            background: #006847;
+            color: white;
+        }
+
+        .lang-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 104, 71, 0.3);
+            background: #005A3F;
+            color: white;
+            border-color: #005A3F;
         }
 
         h1 {
-            font-size: 3rem;
-            font-weight: bold;
+            font-size: 36px;
+            color: #006847;
+            margin-bottom: 16px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
         }
 
-        #countdown {
-            font-size: 2rem;
-            margin-top: 20px;
+        p {
+            font-size: 17px;
+            color: #333333;
+            line-height: 1.7;
+            margin-bottom: 16px;
+        }
+
+        .info {
+            background: #f7f7f7;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+
+        .info p {
+            margin: 0;
+            font-size: 14px;
+            color: #888;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 32px 24px;
+                width: 95%;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            p {
+                font-size: 16px;
+            }
+
+            .logo {
+                height: 40px;
+                margin-bottom: 24px;
+            }
+
+            .lang-toggle {
+                position: relative;
+                top: 0;
+                right: 0;
+                justify-content: center;
+                margin-bottom: 20px;
+            }
+
+            .lang-btn {
+                padding: 8px 16px;
+                font-size: 13px;
+            }
         }
     </style>
 </head>
 <body>
     <div class="overlay"></div>
-    <div class="content">
-        <h1>сalista.mx - ¡Próximamente!</h1>
-        <p>Estamos preparando algo increíble para ti.</p>
-        <div id="countdown"></div>
+    
+    <div class="lang-toggle">
+        <button class="lang-btn active" onclick="setLanguage('es')" id="btn-es">Español</button>
+        <button class="lang-btn" onclick="setLanguage('en')" id="btn-en">English</button>
     </div>
+
+    <div class="container">
+        <img src="https://cdn.calista.mx/real-estate-public/logo.png" alt="Calista" class="logo">
+        
+        <!-- Spanish Content -->
+        <div id="content-es">
+            <h1>Sitio en Mantenimiento</h1>
+            <p>Actualmente estamos realizando un mantenimiento programado para mejorar tu experiencia.</p>
+            <p>¡Volveremos pronto! Gracias por tu paciencia.</p>
+            
+            <div class="info">
+                <p>Si necesitas asistencia inmediata, por favor contacta a nuestro equipo de soporte.</p>
+                <p style="margin-top: 10px;">Email: <strong>support@calista.mx</strong></p>
+            </div>
+        </div>
+
+        <!-- English Content -->
+        <div id="content-en" class="hidden">
+            <h1>Site Under Maintenance</h1>
+            <p>We're currently performing scheduled maintenance to improve your experience.</p>
+            <p>We'll be back online shortly. Thank you for your patience!</p>
+            
+            <div class="info">
+                <p>If you need immediate assistance, please contact our support team.</p>
+                <p style="margin-top: 10px;">Email: <strong>support@calista.mx</strong></p>
+            </div>
+        </div>
+    </div>
+
     <script>
-        function countdownTimer() {
-             const launchDate = new Date('2025-06-01T00:00:00').getTime();
-            const timer = setInterval(() => {
-                const now = new Date().getTime();
-                const timeLeft = launchDate - now;
-                
-                if (timeLeft < 0) {
-                    clearInterval(timer);
-                    document.getElementById('countdown').innerHTML = '¡Estamos en vivo!';
-                    return;
-                }
-                
-                const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
-                const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-                const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
-                const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
-                
-                document.getElementById('countdown').innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
-            }, 1000);
+        function setLanguage(lang) {
+            const esContent = document.getElementById('content-es');
+            const enContent = document.getElementById('content-en');
+            const esBtn = document.getElementById('btn-es');
+            const enBtn = document.getElementById('btn-en');
+
+            if (lang === 'es') {
+                esContent.classList.remove('hidden');
+                enContent.classList.add('hidden');
+                esBtn.classList.add('active');
+                enBtn.classList.remove('active');
+                localStorage.setItem('preferredLanguage', 'es');
+            } else {
+                esContent.classList.add('hidden');
+                enContent.classList.remove('hidden');
+                esBtn.classList.remove('active');
+                enBtn.classList.add('active');
+                localStorage.setItem('preferredLanguage', 'en');
+            }
         }
-        countdownTimer();
+
+        // Load preferred language on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const preferredLang = localStorage.getItem('preferredLanguage') || 'es';
+            setLanguage(preferredLang);
+        });
     </script>
 </body>
 </html>
