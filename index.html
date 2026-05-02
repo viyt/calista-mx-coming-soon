@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calista.mx - Mantenimiento / Maintenance</title>
+    <title>Calista - Em Breve / Coming Soon</title>
     <style>
         * {
             margin: 0;
@@ -17,7 +17,7 @@
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
             text-align: center;
             color: #000;
-            background: url('https://raw.githubusercontent.com/viyt/calista-mx-coming-soon/refs/heads/main/assets/images/puerto-vallarta.webp') no-repeat center center/cover;
+            background: url('https://raw.githubusercontent.com/viyt/calista-mx-coming-soon/refs/heads/br/assets/images/rio.jpg') no-repeat center center/cover;
             height: 100vh;
             display: flex;
             align-items: center;
@@ -31,7 +31,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.4);
+            background: rgba(0, 100, 40, 0.45);
         }
 
         .container {
@@ -79,9 +79,9 @@
 
         .lang-btn {
             padding: 10px 20px;
-            border: 2px solid #006847;
+            border: 2px solid #009C3B;
             background: white;
-            color: #006847;
+            color: #009C3B;
             border-radius: 10px;
             cursor: pointer;
             font-weight: 600;
@@ -90,21 +90,21 @@
         }
 
         .lang-btn.active {
-            background: #006847;
+            background: #009C3B;
             color: white;
         }
 
         .lang-btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 104, 71, 0.3);
-            background: #005A3F;
+            box-shadow: 0 4px 12px rgba(0, 156, 59, 0.3);
+            background: #007A2E;
             color: white;
-            border-color: #005A3F;
+            border-color: #007A2E;
         }
 
         h1 {
             font-size: 36px;
-            color: #006847;
+            color: #009C3B;
             margin-bottom: 16px;
             font-weight: 700;
             letter-spacing: -0.5px;
@@ -170,57 +170,57 @@
 </head>
 <body>
     <div class="overlay"></div>
-    
+
     <div class="lang-toggle">
-        <button class="lang-btn active" onclick="setLanguage('es')" id="btn-es">Español</button>
+        <button class="lang-btn active" onclick="setLanguage('pt')" id="btn-pt">Português</button>
         <button class="lang-btn" onclick="setLanguage('en')" id="btn-en">English</button>
     </div>
 
     <div class="container">
         <img src="https://cdn.calista.mx/real-estate-public/logo.png" alt="Calista" class="logo">
-        
-        <!-- Spanish Content -->
-        <div id="content-es">
-            <h1>Sitio en Mantenimiento</h1>
-            <p>Actualmente estamos realizando un mantenimiento programado para mejorar tu experiencia.</p>
-            <p>¡Volveremos pronto! Gracias por tu paciencia.</p>
-            
+
+        <!-- Portuguese Content -->
+        <div id="content-pt">
+            <h1>Em Breve</h1>
+            <p>Estamos trabalhando para trazer a melhor experiência em imóveis para você.</p>
+            <p>Voltamos em breve! Obrigado pela sua paciência.</p>
+
             <div class="info">
-                <p>Si necesitas asistencia inmediata, por favor contacta a nuestro equipo de soporte.</p>
-                <p style="margin-top: 10px;">Email: <strong>support@calista.mx</strong></p>
+                <p>Se precisar de assistência imediata, entre em contato com nossa equipe de suporte.</p>
+                <p style="margin-top: 10px;">Email: <strong>contato@calista.imb.br</strong></p>
             </div>
         </div>
 
         <!-- English Content -->
         <div id="content-en" class="hidden">
-            <h1>Site Under Maintenance</h1>
-            <p>We're currently performing scheduled maintenance to improve your experience.</p>
+            <h1>Coming Soon</h1>
+            <p>We're working to bring you the best real estate experience.</p>
             <p>We'll be back online shortly. Thank you for your patience!</p>
-            
+
             <div class="info">
                 <p>If you need immediate assistance, please contact our support team.</p>
-                <p style="margin-top: 10px;">Email: <strong>support@calista.mx</strong></p>
+                <p style="margin-top: 10px;">Email: <strong>contato@calista.imb.br</strong></p>
             </div>
         </div>
     </div>
 
     <script>
         function setLanguage(lang) {
-            const esContent = document.getElementById('content-es');
+            const ptContent = document.getElementById('content-pt');
             const enContent = document.getElementById('content-en');
-            const esBtn = document.getElementById('btn-es');
+            const ptBtn = document.getElementById('btn-pt');
             const enBtn = document.getElementById('btn-en');
 
-            if (lang === 'es') {
-                esContent.classList.remove('hidden');
+            if (lang === 'pt') {
+                ptContent.classList.remove('hidden');
                 enContent.classList.add('hidden');
-                esBtn.classList.add('active');
+                ptBtn.classList.add('active');
                 enBtn.classList.remove('active');
-                localStorage.setItem('preferredLanguage', 'es');
+                localStorage.setItem('preferredLanguage', 'pt');
             } else {
-                esContent.classList.add('hidden');
+                ptContent.classList.add('hidden');
                 enContent.classList.remove('hidden');
-                esBtn.classList.remove('active');
+                ptBtn.classList.remove('active');
                 enBtn.classList.add('active');
                 localStorage.setItem('preferredLanguage', 'en');
             }
@@ -228,8 +228,9 @@
 
         // Load preferred language on page load
         window.addEventListener('DOMContentLoaded', () => {
-            const preferredLang = localStorage.getItem('preferredLanguage') || 'es';
-            setLanguage(preferredLang);
+            const saved = localStorage.getItem('preferredLanguage');
+            const browserLang = navigator.language?.startsWith('pt') ? 'pt' : 'en';
+            setLanguage(saved || browserLang);
         });
     </script>
 </body>
